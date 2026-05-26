@@ -1,0 +1,29 @@
+server:
+  address: 0.0.0.0
+  port: 8080
+
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/formcheck}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:1234}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+  sql:
+    init:
+      mode: never
+
+logging:
+  level:
+    org.hibernate.SQL: debug
+    org.springframework.jdbc: debug
